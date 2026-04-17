@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jemputan Digital - Page 1</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Fredoka+One&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --bg-color: #fff0f3;
+            --primary: #7b2cbf;
+            --accent: #ff85a1;
+            --gold: #d4af37;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            background-color: var(--bg-color);
+            font-family: 'Cinzel', serif;
+            /* Membenarkan skrol secara menegak */
+            overflow-x: hidden;
+        }
+
+        /* Bekas kandungan yang panjang untuk membolehkan skrol */
+        .scroll-container {
+            min-height: 180vh;
+            position: relative;
+        }
+
+        /* Latar Belakang Sparkles (Sticky supaya sentiasa nampak) */
+        .sparkle-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .sparkle {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: twinkle 4s infinite ease-in-out;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.5); opacity: 0.8; }
+        }
+
+        /* Elemen Bergerak (Interactive & Parallax) */
+        .interactive-element {
+            position: absolute;
+            pointer-events: none;
+            z-index: 2;
+            transition: transform 0.2s ease-out;
+            opacity: 0.3;
+        }
+
+        /* Styling Teks Utama (Kekal di tengah skrin awal) */
+        .hero-section {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .content-box {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .greetings {
+            letter-spacing: 0.4em;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            animation: fadeInDown 1.5s ease-out;
+        }
+
+        .candy-title {
+            font-family: 'Fredoka One', cursive;
+            color: #ff5c8a;
+            line-height: 1.1;
+            text-shadow: 
+                2px 2px 0px #fff,
+                4px 4px 15px rgba(255, 133, 161, 0.4);
+            animation: popIn 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.5s both;
+        }
+
+        .queen-name {
+            font-family: 'Cinzel', serif;
+            color: var(--gold);
+            letter-spacing: 0.6em;
+            font-weight: 700;
+            margin-top: 2rem;
+            font-size: 1.5rem;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+            animation: fadeIn 2s ease-in 1.5s both;
+            position: relative;
+        }
+
+        .queen-name::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 2px;
+            background: var(--gold);
+            box-shadow: 0 0 8px var(--gold);
+        }
+
+        /* Bahagian Page 2 (Transition) */
+        .next-section {
+            height: 80vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--primary);
+            opacity: 0.8;
+            font-style: italic;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        /* Animasi Keyframes */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.5); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Scroll Hint */
+        .scroll-hint {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--primary);
+            font-size: 0.6rem;
+            letter-spacing: 3px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sparkle-container" id="sparkle-box"></div>
+
+    <div class="scroll-container">
+        <!-- Hiasan Bergerak (Parallax) -->
+        <div class="interactive-element" id="deco-1" style="top: 15%; left: 5%;">
+            <svg width="120" height="120" viewBox="0 0 100 100" fill="#ffb3c1">
+                <path d="M50 0 C60 30 90 40 100 50 C90 60 60 70 50 100 C40 70 10 60 0 50 C10 40 40 30 50 0" />
+            </svg>
+        </div>
+        <div class="interactive-element" id="deco-2" style="top: 120vh; right: 5%;">
+            <svg width="100" height="100" viewBox="0 0 100 100" fill="#c8b6ff">
+                <path d="M50 20 L60 45 L85 50 L60 55 L50 80 L40 55 L15 50 L40 45 Z" />
+            </svg>
+        </div>
+
+        <!-- Page 1 Content -->
+        <section class="hero-section">
+            <div class="content-box">
+                <p class="greetings">Greetings, My Beautiful.</p>
+                
+                <h1 class="candy-title text-5xl md:text-7xl">
+                    I have a special thing<br>
+                    <span class="text-3xl md:text-5xl">to share with you...</span>
+                </h1>
+
+                <div class="queen-name">
+                    FARZANA
+                </div>
+            </div>
+
+            <div class="scroll-hint">
+                SCROLL FOR MAGIC
+            </div>
+        </section>
+
+        <!-- Page 2 Placeholder (Transition) -->
+        <section class="next-section">
+            <div>
+                <p class="text-lg md:text-xl uppercase tracking-widest font-bold">"This is made just for you"</p>
+                <div class="mt-4 opacity-40">● ● ●</div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Generate Sparkles secara rawak
+        const sparkleBox = document.getElementById('sparkle-box');
+        for (let i = 0; i < 30; i++) {
+            const s = document.createElement('div');
+            s.className = 'sparkle';
+            const size = Math.random() * 5 + 2 + 'px';
+            s.style.width = size;
+            s.style.height = size;
+            s.style.left = Math.random() * 100 + '%';
+            s.style.top = Math.random() * 100 + '%';
+            s.style.animationDelay = Math.random() * 5 + 's';
+            sparkleBox.appendChild(s);
+        }
+
+        // Parallax Movement semasa Scroll
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+            const deco1 = document.getElementById('deco-1');
+            const deco2 = document.getElementById('deco-2');
+            
+            // Elemen bergerak mengikut kelajuan skrol yang berbeza
+            deco1.style.transform = `translateY(${scrollY * 0.4}px) rotate(${scrollY * 0.1}deg)`;
+            deco2.style.transform = `translateY(-${scrollY * 0.2}px) rotate(${-scrollY * 0.05}deg)`;
+            
+            // Memudarkan scroll hint apabila skrol bermula
+            const hint = document.querySelector('.scroll-hint');
+            if (scrollY > 50) {
+                hint.style.opacity = '0';
+                hint.style.transition = 'opacity 0.5s';
+            } else {
+                hint.style.opacity = '1';
+            }
+        });
+
+        // Parallax Movement (Mouse & Touch) untuk efek tambahan
+        document.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth - 0.5) * 20;
+            const y = (e.clientY / window.innerHeight - 0.5) * 20;
+            
+            // Gabungkan pergerakan kursor dengan posisi sedia ada
+            const deco1 = document.getElementById('deco-1');
+            // Hanya tambah sedikit offset kursor supaya tidak mengganggu parallax skrol
+            deco1.style.marginLeft = `${x}px`;
+            deco1.style.marginTop = `${y}px`;
+        });
+    </script>
+</body>
+</html>
